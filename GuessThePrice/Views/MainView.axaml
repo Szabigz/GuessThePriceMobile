@@ -1,0 +1,39 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:GuessThePrice.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="GuessThePrice.Views.MainView"
+             x:DataType="vm:MainViewModel">
+  <Design.DataContext>
+    <!-- This only sets the DataContext for the previewer in an IDE,
+         to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+    <vm:MainViewModel />
+  </Design.DataContext>
+   
+   <Grid>
+     
+	<Grid.ColumnDefinitions>
+		<ColumnDefinition/>
+        <ColumnDefinition/>
+    </Grid.ColumnDefinitions>
+	<Grid.RowDefinitions>
+		<RowDefinition/>
+		<RowDefinition/>
+        <RowDefinition/>
+        <RowDefinition/>
+        <RowDefinition/>
+    </Grid.RowDefinitions>
+    <Label Content="{Binding MinPrice}" Grid.Column="0" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    <Label Content="{Binding MaxPrice}" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    <Label Content="{Binding ActualPrice}" Grid.Column="1" Grid.Row="2" Grid.ColumnSpan="1"  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    <Button Content="Next Round" Command="{Binding NextRoundCommand}" Grid.Column="0" Grid.Row="3" Grid.ColumnSpan="2" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    <Label Content="Opponents Guess" Grid.Column="0" Grid.Row="4" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    <Label Content="{Binding OpponentGuess}" Grid.Column="0" Grid.Row="4" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0 60 0 0"/>
+    <Label Content="Player Guess" Grid.Column="1" Grid.Row="4" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    <TextBox InnerLeftContent="MakeGuess:" Text="{Binding PlayerGuess}" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="2" Grid.Row="4" Margin="0 60 0 0"/>
+    <Label Content="{Binding WinnerText}" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"/>
+
+   </Grid>   
+</UserControl>
